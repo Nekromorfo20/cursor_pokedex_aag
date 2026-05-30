@@ -1,0 +1,645 @@
+/* ============================================================
+   COMPONENTES COMPARTIDOS
+   AppBar, SideNav, BottomNav, Footer, Type Badges, Reticle, etc.
+   Metodología BEM estricta.
+   ============================================================ */
+
+/* ============================================================
+   ICON BUTTON
+   ============================================================ */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  padding: 0.8rem;
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-variant);
+  background-color: transparent;
+  transition: background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background-color: rgba(53, 53, 53, 0.5);
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+}
+
+.icon-btn--primary {
+  color: var(--color-primary);
+}
+
+.icon-btn--on-surface {
+  color: var(--color-on-surface);
+}
+
+/* ============================================================
+   APP BAR (Header superior)
+   ============================================================ */
+.app-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-surface-container-high);
+  border-bottom: 0.1rem solid var(--color-outline-variant);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-bar__nav-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+.app-bar__nav-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.app-bar__brand {
+  font-family: var(--font-body);
+  font-size: var(--fs-headline-lg);
+  line-height: var(--lh-headline-lg);
+  letter-spacing: var(--ls-headline-lg);
+  font-weight: 800;
+  color: var(--color-primary-fixed-dim);
+}
+
+.app-bar__search {
+  position: relative;
+  flex: 1;
+  max-width: 56rem;
+  margin-inline: var(--space-xl);
+}
+
+.app-bar__search-icon {
+  position: absolute;
+  left: 1.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-on-surface-variant);
+  pointer-events: none;
+}
+
+.app-bar__search-input {
+  width: 100%;
+  padding: var(--space-sm) 4.8rem;
+  background-color: rgba(53, 53, 53, 0.4);
+  border: none;
+  border-bottom: 0.2rem solid var(--color-outline);
+  border-radius: var(--radius-default) var(--radius-default) 0 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  line-height: var(--lh-body-md);
+  color: var(--color-on-surface);
+  outline: none;
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.app-bar__search-input::placeholder {
+  color: var(--color-on-surface-variant);
+  opacity: 0.7;
+}
+
+.app-bar__search-input:focus {
+  background-color: rgba(53, 53, 53, 0.6);
+  border-bottom-color: var(--color-secondary);
+}
+
+@media (max-width: 767px) {
+  .app-bar__search {
+    display: none;
+  }
+}
+
+/* ============================================================
+   SIDE NAV (Navegación lateral)
+   ============================================================ */
+.side-nav {
+  position: sticky;
+  top: var(--app-bar-height);
+  display: none;
+  flex-direction: column;
+  width: var(--side-nav-width);
+  height: calc(100vh - var(--app-bar-height));
+  padding: var(--space-md);
+  gap: var(--space-md);
+  background-color: var(--color-surface-container-low);
+  border-right: 0.1rem solid var(--color-outline-variant);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .side-nav {
+    display: flex;
+  }
+}
+
+.side-nav__header {
+  margin-bottom: var(--space-lg);
+}
+
+.side-nav__title {
+  font-family: var(--font-body);
+  font-size: var(--fs-headline-md);
+  line-height: var(--lh-headline-md);
+  font-weight: 600;
+  color: var(--color-primary-fixed-dim);
+}
+
+.side-nav__subtitle {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  line-height: var(--lh-label-caps);
+  letter-spacing: var(--ls-label-caps);
+  font-weight: 700;
+  color: var(--color-on-surface-variant);
+  opacity: 0.7;
+}
+
+.side-nav__menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex-grow: 1;
+}
+
+.side-nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-xl);
+  color: var(--color-on-surface-variant);
+  transition: background-color var(--transition-medium),
+    color var(--transition-medium), transform var(--transition-fast);
+}
+
+.side-nav__link:hover {
+  background-color: var(--color-surface-container-highest);
+  color: var(--color-on-surface);
+}
+
+.side-nav__link:active {
+  transform: translateX(0.4rem);
+}
+
+.side-nav__link--active {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  font-weight: 700;
+}
+
+.side-nav__link--active:hover {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.side-nav__link-text {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  line-height: var(--lh-label-caps);
+  letter-spacing: var(--ls-label-caps);
+  font-weight: 700;
+}
+
+.side-nav__footer-action {
+  margin-top: auto;
+}
+
+/* ============================================================
+   BOTTOM NAV (Solo móvil)
+   ============================================================ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  padding: var(--space-sm);
+  background-color: var(--color-surface-container-high);
+  border-top: 0.1rem solid var(--color-outline-variant);
+}
+
+@media (min-width: 768px) {
+  .bottom-nav {
+    display: none;
+  }
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  color: var(--color-on-surface-variant);
+}
+
+.bottom-nav__item--active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.bottom-nav__label {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.4rem;
+  letter-spacing: var(--ls-label-caps);
+  font-weight: 700;
+}
+
+/* ============================================================
+   FOOTER BAR
+   ============================================================ */
+.footer-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-surface-container-lowest);
+  border-top: 0.1rem solid var(--color-outline-variant);
+}
+
+@media (min-width: 768px) {
+  .footer-bar {
+    flex-direction: row;
+    padding-inline: var(--space-margin-desktop);
+  }
+}
+
+.footer-bar__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .footer-bar__info {
+    align-items: flex-start;
+  }
+}
+
+.footer-bar__copyright {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  line-height: var(--lh-label-caps);
+  letter-spacing: var(--ls-label-caps);
+  font-weight: 700;
+  color: var(--color-on-surface-variant);
+}
+
+.footer-bar__subtitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  line-height: var(--lh-body-md);
+  color: var(--color-secondary-fixed-dim);
+}
+
+.footer-bar__links {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .footer-bar__links {
+    gap: var(--space-xl);
+  }
+}
+
+.footer-bar__link {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  line-height: var(--lh-body-md);
+  color: var(--color-on-surface-variant);
+  opacity: 0.8;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.footer-bar__link:hover {
+  color: var(--color-primary);
+  opacity: 1;
+}
+
+/* ============================================================
+   TYPE BADGE (Píldoras de tipos de Pokémon)
+   ============================================================ */
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.4rem;
+  letter-spacing: var(--ls-label-caps);
+  font-weight: 700;
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+  text-transform: uppercase;
+}
+
+.type-badge--lg {
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--fs-label-caps);
+}
+
+.type-badge--fire {
+  background-color: var(--color-type-fire);
+}
+
+.type-badge--water {
+  background-color: var(--color-type-water);
+}
+
+.type-badge--grass {
+  background-color: var(--color-type-grass);
+}
+
+.type-badge--electric {
+  background-color: var(--color-type-electric);
+  color: var(--color-on-tertiary-fixed);
+}
+
+.type-badge--psychic {
+  background-color: var(--color-type-psychic);
+}
+
+.type-badge--ice {
+  background-color: var(--color-type-ice);
+  color: var(--color-on-secondary-fixed);
+}
+
+.type-badge--dragon {
+  background-color: var(--color-type-dragon);
+}
+
+.type-badge--dark {
+  background-color: var(--color-type-dark);
+}
+
+.type-badge--fairy {
+  background-color: var(--color-type-fairy);
+}
+
+.type-badge--normal {
+  background-color: var(--color-type-normal);
+}
+
+.type-badge--fighting {
+  background-color: var(--color-type-fighting);
+}
+
+.type-badge--flying {
+  background-color: var(--color-type-flying);
+}
+
+.type-badge--poison {
+  background-color: var(--color-type-poison);
+}
+
+.type-badge--ground {
+  background-color: var(--color-type-ground);
+}
+
+.type-badge--rock {
+  background-color: var(--color-type-rock);
+}
+
+.type-badge--bug {
+  background-color: var(--color-type-bug);
+}
+
+.type-badge--ghost {
+  background-color: var(--color-type-ghost);
+}
+
+.type-badge--steel {
+  background-color: var(--color-type-steel);
+}
+
+/* ============================================================
+   RETICLE (Marcas de escaneo en esquinas)
+   ============================================================ */
+@keyframes reticle-scan-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes reticle-fade {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.reticle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.reticle__corner {
+  position: absolute;
+  border-color: var(--color-primary);
+  border-style: solid;
+  border-width: 0;
+}
+
+/* ---- Reticle hero (detalle) ---- */
+.reticle--hero {
+  padding: var(--space-md);
+  animation: reticle-scan-pulse 3s infinite ease-in-out;
+}
+
+.reticle--hero .reticle__corner {
+  width: 2rem;
+  height: 2rem;
+}
+
+.reticle--hero .reticle__corner--top-left {
+  top: 0;
+  left: 0;
+  border-top-width: 0.4rem;
+  border-left-width: 0.4rem;
+}
+
+.reticle--hero .reticle__corner--top-right {
+  top: 0;
+  right: 0;
+  border-top-width: 0.4rem;
+  border-right-width: 0.4rem;
+}
+
+.reticle--hero .reticle__corner--bottom-left {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 0.4rem;
+  border-left-width: 0.4rem;
+}
+
+.reticle--hero .reticle__corner--bottom-right {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 0.4rem;
+  border-right-width: 0.4rem;
+}
+
+/* ---- Reticle compacta (tarjetas grid) ---- */
+.reticle--compact {
+  animation: reticle-fade 2s infinite ease-in-out;
+}
+
+.reticle--compact .reticle__corner {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.reticle--compact .reticle__corner--top-left {
+  top: 0.8rem;
+  left: 0.8rem;
+  border-top-width: 0.2rem;
+  border-left-width: 0.2rem;
+}
+
+.reticle--compact .reticle__corner--top-right {
+  top: 0.8rem;
+  right: 0.8rem;
+  border-top-width: 0.2rem;
+  border-right-width: 0.2rem;
+}
+
+.reticle--compact .reticle__corner--bottom-left {
+  bottom: 0.8rem;
+  left: 0.8rem;
+  border-bottom-width: 0.2rem;
+  border-left-width: 0.2rem;
+}
+
+.reticle--compact .reticle__corner--bottom-right {
+  bottom: 0.8rem;
+  right: 0.8rem;
+  border-bottom-width: 0.2rem;
+  border-right-width: 0.2rem;
+}
+
+/* ============================================================
+   GLASS PANEL (Efecto vidrio difuminado)
+   ============================================================ */
+.glass-panel {
+  padding: var(--space-lg);
+  background-color: rgba(32, 32, 32, 0.6);
+  backdrop-filter: blur(1.2rem);
+  -webkit-backdrop-filter: blur(1.2rem);
+  border: 0.1rem solid rgba(96, 62, 57, 0.3);
+  border-radius: var(--radius-xl);
+}
+
+/* ============================================================
+   BUTTON (botón secundario / outline)
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-xl);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  line-height: var(--lh-label-caps);
+  letter-spacing: var(--ls-label-caps);
+  font-weight: 700;
+  background-color: var(--color-surface-container-highest);
+  color: var(--color-primary);
+  border: 0.1rem solid var(--color-outline-variant);
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn:hover {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--surface {
+  background-color: var(--color-surface-variant);
+  color: var(--color-on-surface-variant);
+  border: none;
+}
+
+.btn--surface:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ============================================================
+   FAB (Floating Action Button)
+   ============================================================ */
+.fab {
+  position: fixed;
+  bottom: var(--space-lg);
+  right: var(--space-lg);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-lg);
+  transition: background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.fab:hover {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.fab:active {
+  transform: scale(0.9);
+}

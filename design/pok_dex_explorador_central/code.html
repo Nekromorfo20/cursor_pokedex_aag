@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokedex Lab | Explorador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="explorer-page">
+  <!-- TopAppBar -->
+  <header class="app-bar">
+    <div class="app-bar__nav-left">
+      <span class="app-bar__brand">Pokedex Lab</span>
+    </div>
+
+    <div class="app-bar__search">
+      <span class="material-symbols-outlined app-bar__search-icon">search</span>
+      <input
+        class="app-bar__search-input"
+        type="text"
+        placeholder="Buscar por nombre o ID (ej. 001 o Bulbasaur)"
+        aria-label="Buscar Pokémon"
+      />
+    </div>
+
+    <div class="app-bar__nav-right">
+      <button class="icon-btn icon-btn--primary" type="button" aria-label="Modo oscuro" id="theme-toggle">
+        <span class="material-symbols-outlined">dark_mode</span>
+      </button>
+      <button class="icon-btn icon-btn--primary" type="button" aria-label="Favoritos">
+        <span class="material-symbols-outlined">favorite</span>
+      </button>
+      <button class="icon-btn icon-btn--primary" type="button" aria-label="Ajustes">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="explorer-page__body">
+    <!-- SideNavBar -->
+    <aside class="side-nav">
+      <div class="side-nav__header">
+        <h2 class="side-nav__title">DEX-Scanner</h2>
+        <p class="side-nav__subtitle">V2.4 Transmisión en Vivo</p>
+      </div>
+
+      <nav class="side-nav__menu">
+        <a class="side-nav__link side-nav__link--active" href="#">
+          <span class="material-symbols-outlined">capture</span>
+          <span class="side-nav__link-text">Todos los Pokémon</span>
+        </a>
+        <a class="side-nav__link" href="#">
+          <span class="material-symbols-outlined">history_edu</span>
+          <span class="side-nav__link-text">Generaciones</span>
+        </a>
+        <a class="side-nav__link" href="#">
+          <span class="material-symbols-outlined">format_list_bulleted</span>
+          <span class="side-nav__link-text">Tabla de Tipos</span>
+        </a>
+        <a class="side-nav__link" href="#">
+          <span class="material-symbols-outlined">bolt</span>
+          <span class="side-nav__link-text">Movimientos</span>
+        </a>
+        <a class="side-nav__link" href="#">
+          <span class="material-symbols-outlined">backpack</span>
+          <span class="side-nav__link-text">Objetos</span>
+        </a>
+      </nav>
+
+      <div class="filter-list">
+        <p class="filter-list__title">Filtrar por Tipo</p>
+        <div class="filter-list__grid">
+          <button class="filter-chip" type="button">FUEGO</button>
+          <button class="filter-chip" type="button">AGUA</button>
+          <button class="filter-chip" type="button">PLANTA</button>
+          <button class="filter-chip" type="button">ELÉCTRICO</button>
+        </div>
+      </div>
+
+      <button class="btn btn--surface btn--block side-nav__footer-action" type="button">
+        Filtros Avanzados
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="explorer-page__main">
+      <div class="explorer-page__container">
+        <header class="page-header">
+          <div>
+            <h1 class="page-header__title">Explorador</h1>
+            <p class="page-header__subtitle">Escaneando base de datos de la región Kanto...</p>
+          </div>
+          <div class="page-header__status">
+            <span class="material-symbols-outlined page-header__status-icon">radar</span>
+            <span>ACTUALIZACIÓN EN VIVO: 151 ENTRADAS ENCONTRADAS</span>
+          </div>
+        </header>
+
+        <!-- Pokemon Grid -->
+        <div class="pokemon-grid">
+          <!-- Pokemon Card #006 -->
+          <article class="pokemon-card">
+            <div class="pokemon-card__media">
+              <div class="reticle reticle--compact" aria-hidden="true">
+                <span class="reticle__corner reticle__corner--top-left"></span>
+                <span class="reticle__corner reticle__corner--top-right"></span>
+                <span class="reticle__corner reticle__corner--bottom-left"></span>
+                <span class="reticle__corner reticle__corner--bottom-right"></span>
+              </div>
+              <img
+                class="pokemon-card__artwork pokemon-card__artwork--fire"
+                alt="Charizard"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrNI1BM5tuFNRrkTi2oJsbMIOhI4FhvW7mtkDP0LWfQOE9btEZalBmyKNmSRbV6HeAxBFp8bhatFmopKQxpweyvmhvXWWEsNLQ5UT-qeeEF6B1FEBimMqpCDGb99gl1aZZbSj9wxG7UXCw3hpQUxcm0HK_Xg8gy8HX5kOg8Qf-oU60nIU19E50XwcWqw5B5qqLLk1dE4SojUzoL-p5afA6Gvu04jWnUNFTYwLapr4LjtHXx5wuLahgBqGhS9oWuQBYK6wmCjdBlWyX"
+              />
+              <span class="pokemon-card__id">#006</span>
+              <button class="pokemon-card__fav" type="button" aria-label="Guardar Charizard en favoritos">
+                <span class="material-symbols-outlined">capture</span>
+              </button>
+            </div>
+            <div class="pokemon-card__body">
+              <h3 class="pokemon-card__name">Charizard</h3>
+              <div class="pokemon-card__types">
+                <span class="type-badge type-badge--fire">Fuego</span>
+                <span class="type-badge type-badge--flying">Volador</span>
+              </div>
+              <div class="pokemon-card__stat">
+                <div class="pokemon-card__stat-head">
+                  <span>HP</span>
+                  <span>78/100</span>
+                </div>
+                <div class="pokemon-card__stat-track">
+                  <div class="pokemon-card__stat-fill" style="width: 78%"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pokemon Card #003 -->
+          <article class="pokemon-card">
+            <div class="pokemon-card__media">
+              <div class="reticle reticle--compact" aria-hidden="true">
+                <span class="reticle__corner reticle__corner--top-left"></span>
+                <span class="reticle__corner reticle__corner--top-right"></span>
+                <span class="reticle__corner reticle__corner--bottom-left"></span>
+                <span class="reticle__corner reticle__corner--bottom-right"></span>
+              </div>
+              <img
+                class="pokemon-card__artwork pokemon-card__artwork--grass"
+                alt="Venusaur"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBSQ9qrRAYAZ4V5NliADdQS0EoexBzanQLUHvZNbUqPU_C8IVRYChShHt1fGkx7YE4ZF67TR0njfpT6RKL4Iu_UrEfMcWvTUbDVV4WpSneKwkPsUFkYX41K84LDC3oTNAIYG5Lg55bTdIq-nlkyhwT34v6C1osGKjB67WRoTO-9e64gxK3EeqxSztDxGPrpoprYK4Cx0EAxwd8JcodDf_j_X7lSzHsa2_eQYwBvD2cwN1h-RGZ7Li264UU_qlsZ7Rs-ON-bozackQN"
+              />
+              <span class="pokemon-card__id">#003</span>
+              <button class="pokemon-card__fav" type="button" aria-label="Guardar Venusaur en favoritos">
+                <span class="material-symbols-outlined">capture</span>
+              </button>
+            </div>
+            <div class="pokemon-card__body">
+              <h3 class="pokemon-card__name">Venusaur</h3>
+              <div class="pokemon-card__types">
+                <span class="type-badge type-badge--grass">Planta</span>
+                <span class="type-badge type-badge--poison">Veneno</span>
+              </div>
+              <div class="pokemon-card__stat">
+                <div class="pokemon-card__stat-head">
+                  <span>HP</span>
+                  <span>80/100</span>
+                </div>
+                <div class="pokemon-card__stat-track">
+                  <div class="pokemon-card__stat-fill" style="width: 80%"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pokemon Card #009 -->
+          <article class="pokemon-card">
+            <div class="pokemon-card__media">
+              <div class="reticle reticle--compact" aria-hidden="true">
+                <span class="reticle__corner reticle__corner--top-left"></span>
+                <span class="reticle__corner reticle__corner--top-right"></span>
+                <span class="reticle__corner reticle__corner--bottom-left"></span>
+                <span class="reticle__corner reticle__corner--bottom-right"></span>
+              </div>
+              <img
+                class="pokemon-card__artwork pokemon-card__artwork--water"
+                alt="Blastoise"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-CjQx4XNF8uCG613gddK5vweGkKcHAwSxbnWbYkwrrj0o6Pw5TkCjWNtO7poZquplVP_4mAaGhSG7qQW3M1F45NCsMPlfFUkT1XQfP3YRpkmQ7cUUT90r9Jy_X3gAJjvCS4hoV9BxghpDqjYXeneqB0d3PlwEDmrZX5FZLiMDgkBH6hz0DTAZjMwGs3z434CoRU6u5m_L8qKUcXfHj0pjaSQsQUi4-aW6aspq1v0kMHYf31kwT4p7x6MEDuk1eCMS7qqpkdc4RZRG"
+              />
+              <span class="pokemon-card__id">#009</span>
+              <button class="pokemon-card__fav" type="button" aria-label="Guardar Blastoise en favoritos">
+                <span class="material-symbols-outlined material-symbols-outlined--filled">capture</span>
+              </button>
+            </div>
+            <div class="pokemon-card__body">
+              <h3 class="pokemon-card__name">Blastoise</h3>
+              <div class="pokemon-card__types">
+                <span class="type-badge type-badge--water">Agua</span>
+              </div>
+              <div class="pokemon-card__stat">
+                <div class="pokemon-card__stat-head">
+                  <span>HP</span>
+                  <span>79/100</span>
+                </div>
+                <div class="pokemon-card__stat-track">
+                  <div class="pokemon-card__stat-fill" style="width: 79%"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pokemon Card #025 -->
+          <article class="pokemon-card">
+            <div class="pokemon-card__media">
+              <div class="reticle reticle--compact" aria-hidden="true">
+                <span class="reticle__corner reticle__corner--top-left"></span>
+                <span class="reticle__corner reticle__corner--top-right"></span>
+                <span class="reticle__corner reticle__corner--bottom-left"></span>
+                <span class="reticle__corner reticle__corner--bottom-right"></span>
+              </div>
+              <img
+                class="pokemon-card__artwork pokemon-card__artwork--electric"
+                alt="Pikachu"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAitnpN-8aEUsuLOodwDW90blQGBWqtn9phy8_S7LfxIiSE_Di3SXwPQLaFxJfkQglIJ1ipMFbDZWQ7dtvf-SSrM83szKggCwyqjdJa9-ZCVA0w4SKQ_TsAOCQgLoTeFMO5Kb7WIHYJLQqu0KKLAhz5w0dNPggLIxZrF6XXcI0oieS3SUkc1ovEAeaV6nuzfW1x_BEeM7b_dOFcSj53faR65wJHdmKm_pkR-bbWZ-P4OxgwAwloDSc821WFaLQ28yGymS2j_mbk5LcR"
+              />
+              <span class="pokemon-card__id">#025</span>
+              <button class="pokemon-card__fav" type="button" aria-label="Guardar Pikachu en favoritos">
+                <span class="material-symbols-outlined">capture</span>
+              </button>
+            </div>
+            <div class="pokemon-card__body">
+              <h3 class="pokemon-card__name">Pikachu</h3>
+              <div class="pokemon-card__types">
+                <span class="type-badge type-badge--electric">Eléctrico</span>
+              </div>
+              <div class="pokemon-card__stat">
+                <div class="pokemon-card__stat-head">
+                  <span>HP</span>
+                  <span>35/100</span>
+                </div>
+                <div class="pokemon-card__stat-track">
+                  <div class="pokemon-card__stat-fill" style="width: 35%"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Loading state -->
+        <div class="loading-state">
+          <div class="loading-state__spinner" aria-hidden="true"></div>
+          <p class="loading-state__label">SINCRONIZANDO CON EL SERVIDOR...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-bar">
+    <div class="footer-bar__info">
+      <span class="footer-bar__copyright">© 2024 Pokedex Lab. Datos vía PokeAPI.</span>
+    </div>
+    <div class="footer-bar__links">
+      <a class="footer-bar__link" href="#">Documentación</a>
+      <a class="footer-bar__link" href="#">Estado de la API</a>
+      <a class="footer-bar__link" href="#">Privacidad</a>
+    </div>
+  </footer>
+
+  <!-- FAB Scroll to Top -->
+  <button class="fab" type="button" id="scroll-top" aria-label="Volver al inicio">
+    <span class="material-symbols-outlined">arrow_upward</span>
+  </button>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const scrollTopBtn = document.getElementById("scroll-top");
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      const favButtons = document.querySelectorAll(".pokemon-card__fav");
+      favButtons.forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          event.preventDefault();
+          const icon = btn.querySelector(".material-symbols-outlined");
+          icon.classList.toggle("material-symbols-outlined--filled");
+        });
+      });
+    });
+  </script>
+</body>
+</html>

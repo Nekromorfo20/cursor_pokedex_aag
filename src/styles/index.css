@@ -1,0 +1,159 @@
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./themes.css";
+@import "./explorer.css";
+@import "./detail.css";
+
+/* Utilidades de la app */
+.error-message {
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  color: var(--color-on-error-container);
+  background-color: var(--color-error-container);
+  border: 0.1rem solid var(--color-error);
+  border-radius: var(--radius-xl);
+}
+
+.error-message--inline {
+  margin-bottom: var(--space-md);
+}
+
+.filter-chip--active {
+  background-color: rgba(255, 180, 168, 0.25);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filter-list__grid--scroll {
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 48rem;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: var(--space-xl);
+  background-color: var(--color-surface-container-high);
+  border: 0.1rem solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+}
+
+.modal-panel__title {
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-body);
+  font-size: var(--fs-headline-md);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.modal-panel__actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.generation-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.generation-list__item {
+  padding: var(--space-md);
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  color: var(--color-on-surface);
+  background-color: transparent;
+  border: 0.1rem solid var(--color-outline-variant);
+  border-radius: var(--radius-default);
+  transition: background-color var(--transition-fast);
+}
+
+.generation-list__item:hover {
+  background-color: var(--color-surface-container-highest);
+}
+
+.generation-list__item--active {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-color: var(--color-primary-container);
+}
+
+.empty-state {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+}
+
+.pokemon-card--clickable {
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-shell--explorer {
+  padding-top: var(--app-bar-height);
+}
+
+.app-shell__body {
+  display: flex;
+  flex: 1;
+}
+
+.app-shell__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-bar__brand-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.app-bar__fav--active {
+  color: var(--color-tertiary-container);
+}
+
+.side-nav__link--button {
+  width: 100%;
+  text-align: left;
+}
+
+.favorites-page__main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-lg);
+}
+
+.favorites-page__container {
+  max-width: 96rem;
+  margin-inline: auto;
+}

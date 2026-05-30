@@ -1,0 +1,308 @@
+/* ============================================================
+   PÁGINA EXPLORADOR CENTRAL POKEDEX
+   Estilos específicos: search, filtros, grid, tarjetas.
+   Depende de: shared/tokens.css, shared/base.css, shared/components.css
+   ============================================================ */
+/* ============================================================
+   LAYOUT GENERAL DE LA PÁGINA
+   ============================================================ */
+.explorer-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-top: var(--app-bar-height);
+}
+.explorer-page__body {
+  display: flex;
+  flex: 1;
+}
+.explorer-page__main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-lg);
+}
+.explorer-page__container {
+  max-width: 96rem;
+  margin-inline: auto;
+}
+/* ============================================================
+   FILTROS DE TIPO (sidebar)
+   ============================================================ */
+.filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 0.1rem solid var(--color-outline-variant);
+}
+.filter-list__title {
+  padding-inline: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  line-height: var(--lh-label-caps);
+  letter-spacing: var(--ls-label-caps);
+  font-weight: 700;
+  color: var(--color-on-surface-variant);
+}
+.filter-list__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xs);
+}
+.filter-chip {
+  padding: var(--space-xs);
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.4rem;
+  letter-spacing: var(--ls-label-caps);
+  font-weight: 700;
+  color: var(--color-on-surface);
+  background-color: transparent;
+  border: 0.1rem solid var(--color-outline-variant);
+  border-radius: var(--radius-default);
+  transition: background-color var(--transition-fast);
+}
+.filter-chip:hover {
+  background-color: rgba(255, 180, 168, 0.1);
+}
+/* ============================================================
+   PAGE HEADER (Cabecera del explorador)
+   ============================================================ */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+@media (min-width: 768px) {
+  .page-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+.page-header__title {
+  font-family: var(--font-body);
+  font-size: var(--fs-display-lg);
+  line-height: var(--lh-display-lg);
+  letter-spacing: var(--ls-display-lg);
+  font-weight: 800;
+  color: var(--color-on-surface);
+}
+.page-header__subtitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+  color: var(--color-on-surface-variant);
+}
+.page-header__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  line-height: var(--lh-label-caps);
+  letter-spacing: var(--ls-label-caps);
+  font-weight: 700;
+  color: var(--color-on-surface-variant);
+}
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+.page-header__status-icon {
+  color: var(--color-secondary);
+  animation: status-pulse 2s infinite ease-in-out;
+}
+/* ============================================================
+   POKEMON GRID (Cuadrícula del listado)
+   ============================================================ */
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-gutter);
+}
+@media (min-width: 768px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1280px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+/* ============================================================
+   POKEMON CARD (Tarjeta de cada Pokémon)
+   ============================================================ */
+.pokemon-card {
+  position: relative;
+  background-color: var(--color-surface-container);
+  border: 0.1rem solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: transform var(--transition-medium),
+    box-shadow var(--transition-medium);
+}
+.pokemon-card:hover {
+  transform: translateY(-0.8rem);
+  box-shadow: var(--shadow-2xl);
+}
+.pokemon-card__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 19.2rem;
+  padding: var(--space-lg);
+  background-color: rgba(53, 53, 53, 0.2);
+  overflow: visible;
+}
+.pokemon-card__artwork {
+  position: relative;
+  z-index: 10;
+  width: 16rem;
+  height: 16rem;
+  object-fit: contain;
+  transition: transform var(--transition-slow);
+}
+.pokemon-card:hover .pokemon-card__artwork {
+  transform: scale(1.1);
+}
+.pokemon-card__artwork--fire {
+  filter: drop-shadow(0 2rem 3rem rgba(255, 85, 64, 0.3));
+}
+.pokemon-card__artwork--grass {
+  filter: drop-shadow(0 2rem 3rem rgba(98, 185, 87, 0.3));
+}
+.pokemon-card__artwork--water {
+  filter: drop-shadow(0 2rem 3rem rgba(41, 128, 239, 0.3));
+}
+.pokemon-card__artwork--electric {
+  filter: drop-shadow(0 2rem 3rem rgba(250, 192, 0, 0.3));
+}
+.pokemon-card__id {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  z-index: 5;
+  font-family: var(--font-mono);
+  font-size: var(--fs-data-numeral);
+  line-height: var(--lh-data-numeral);
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  opacity: 0.5;
+}
+.pokemon-card__fav {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs);
+  background-color: rgba(32, 32, 32, 0.8);
+  color: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast), transform var(--transition-fast);
+}
+.pokemon-card__fav:hover {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+.pokemon-card__fav:active {
+  transform: scale(0.75);
+}
+.pokemon-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+.pokemon-card__name {
+  font-family: var(--font-body);
+  font-size: var(--fs-headline-md);
+  line-height: var(--lh-headline-md);
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+.pokemon-card__types {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+.pokemon-card__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-top: var(--space-sm);
+}
+.pokemon-card__stat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.4rem;
+  letter-spacing: var(--ls-label-caps);
+  font-weight: 700;
+  color: var(--color-on-surface-variant);
+}
+.pokemon-card__stat-track {
+  height: 0.4rem;
+  background-color: var(--color-surface-variant);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.pokemon-card__stat-fill {
+  height: 100%;
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-full);
+}
+/* ============================================================
+   LOADING STATE (Indicador de carga - infinite scroll)
+   ============================================================ */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding-block: var(--space-xl);
+  opacity: 0.5;
+}
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.loading-state__spinner {
+  width: 4.8rem;
+  height: 4.8rem;
+  border: 0.4rem solid var(--color-primary);
+  border-top-color: transparent;
+  border-radius: var(--radius-full);
+  animation: spinner-rotate 1s linear infinite;
+}
+.loading-state__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  line-height: var(--lh-label-caps);
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--color-primary);
+}

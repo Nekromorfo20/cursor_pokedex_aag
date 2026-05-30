@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEX-Scanner | Reporte Detallado de Mewtwo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="detail-page">
+  <!-- TopAppBar -->
+  <header class="app-bar">
+    <div class="app-bar__nav-left">
+      <button class="icon-btn icon-btn--on-surface" type="button" onclick="window.history.back()" aria-label="Volver">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="app-bar__brand">Pokedex Lab</h1>
+    </div>
+    <div class="app-bar__nav-right">
+      <button class="icon-btn" type="button" aria-label="Favoritos">
+        <span class="material-symbols-outlined">favorite</span>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Ajustes">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="detail-page__body">
+    <!-- SideNavBar -->
+    <aside class="side-nav">
+      <div class="side-nav__header">
+        <h2 class="side-nav__title">DEX-Scanner</h2>
+        <p class="side-nav__subtitle">V2.4 Transmisión en Vivo</p>
+      </div>
+      <nav class="side-nav__menu">
+        <a class="side-nav__link side-nav__link--active" href="#">
+          <span class="material-symbols-outlined">capture</span>
+          <span class="side-nav__link-text">Todos los Pokémon</span>
+        </a>
+        <a class="side-nav__link" href="#">
+          <span class="material-symbols-outlined">history_edu</span>
+          <span class="side-nav__link-text">Generaciones</span>
+        </a>
+        <a class="side-nav__link" href="#">
+          <span class="material-symbols-outlined">format_list_bulleted</span>
+          <span class="side-nav__link-text">Tabla de Tipos</span>
+        </a>
+        <a class="side-nav__link" href="#">
+          <span class="material-symbols-outlined">bolt</span>
+          <span class="side-nav__link-text">Movimientos</span>
+        </a>
+        <a class="side-nav__link" href="#">
+          <span class="material-symbols-outlined">backpack</span>
+          <span class="side-nav__link-text">Objetos</span>
+        </a>
+      </nav>
+      <button class="btn btn--block side-nav__footer-action" type="button">
+        Filtros Avanzados
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="detail-page__main">
+      <div class="hero-grid">
+        <!-- Columna izquierda: Display holográfico + Banner -->
+        <div class="hero-grid__col hero-grid__col--left">
+          <!-- Scanner Card -->
+          <div class="scanner-card">
+            <div class="scanner-card__glow" aria-hidden="true"></div>
+            <div class="scanner-card__frame">
+              <div class="reticle reticle--hero" aria-hidden="true">
+                <span class="reticle__corner reticle__corner--top-left"></span>
+                <span class="reticle__corner reticle__corner--top-right"></span>
+                <span class="reticle__corner reticle__corner--bottom-left"></span>
+                <span class="reticle__corner reticle__corner--bottom-right"></span>
+              </div>
+              <img
+                class="scanner-card__artwork"
+                alt="Mewtwo"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOArhzyIsPr5V2ZMot0260aGqHQ5cFfECfw2E0Fakaw0EyzAJLatwj8zzfEwN9GjFBAvROkohr-CjAsF29pCvh39VG9M2AzDhRQ_j5iFc6nxdMfiMJKpSlmzBV86uZ8kYcWnNXpv1HkjlXH9g959mDlN-a60LNmJAc-KZ9yUSnZqZg_zdtxSVWngR5Ruv3wSVjz8rb5Tr6-r6EIpnWwPhyOSG_JuHYfVLXXL8cHiNUpk1Ek14vXH7yZIP0SkiYrPhLF1bIR8-bxHAe"
+              />
+            </div>
+            <button class="scanner-card__fab" type="button" id="favorite-toggle" aria-label="Guardar en favoritos">
+              <span class="material-symbols-outlined scanner-card__fab-icon">capture</span>
+            </button>
+          </div>
+
+          <!-- Identity Banner -->
+          <section class="glass-panel identity-banner">
+            <header class="identity-banner__header">
+              <div class="identity-banner__title-group">
+                <span class="identity-banner__pokedex-id">#150</span>
+                <h2 class="identity-banner__name">Mewtwo</h2>
+              </div>
+              <div class="identity-banner__types">
+                <span class="type-badge type-badge--lg type-badge--psychic">Psíquico</span>
+              </div>
+            </header>
+            <p class="identity-banner__description">
+              Un Pokémon creado al recombinar los genes de Mew. Se dice que tiene el corazón más salvaje entre los Pokémon. Su código genético fue expresado repetidamente para el combate definitivo.
+            </p>
+          </section>
+        </div>
+
+        <!-- Columna derecha: Estadísticas + Habilidades + Evolución -->
+        <div class="hero-grid__col hero-grid__col--right">
+          <!-- Stats -->
+          <section class="stats-panel">
+            <header class="stats-panel__header">
+              <h3 class="stats-panel__title">
+                <span class="material-symbols-outlined">query_stats</span>
+                ESTADÍSTICAS BASE
+              </h3>
+              <span class="stats-panel__total">TOTAL: 680</span>
+            </header>
+            <div class="stats-panel__list">
+              <div class="stat-row">
+                <div class="stat-row__head">
+                  <span>HP</span>
+                  <span class="stat-row__value">106</span>
+                </div>
+                <div class="stat-row__track">
+                  <div class="stat-row__fill" style="width: 41%"></div>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-row__head">
+                  <span>ATAQUE</span>
+                  <span class="stat-row__value">110</span>
+                </div>
+                <div class="stat-row__track">
+                  <div class="stat-row__fill" style="width: 43%"></div>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-row__head">
+                  <span>DEFENSA</span>
+                  <span class="stat-row__value">90</span>
+                </div>
+                <div class="stat-row__track">
+                  <div class="stat-row__fill" style="width: 35%"></div>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-row__head">
+                  <span>AT. ESP.</span>
+                  <span class="stat-row__value">154</span>
+                </div>
+                <div class="stat-row__track">
+                  <div class="stat-row__fill stat-row__fill--primary" style="width: 78%"></div>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-row__head">
+                  <span>DEF. ESP.</span>
+                  <span class="stat-row__value">90</span>
+                </div>
+                <div class="stat-row__track">
+                  <div class="stat-row__fill" style="width: 35%"></div>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-row__head">
+                  <span>VELOCIDAD</span>
+                  <span class="stat-row__value">130</span>
+                </div>
+                <div class="stat-row__track">
+                  <div class="stat-row__fill" style="width: 51%"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Abilities -->
+          <div class="abilities-grid">
+            <section class="ability-card">
+              <h4 class="ability-card__label">HABILIDAD PRINCIPAL</h4>
+              <h5 class="ability-card__title">Presión</h5>
+              <p class="ability-card__description">
+                Hace que cualquier Pokémon rival use más PP al atacar.
+              </p>
+            </section>
+            <section class="ability-card">
+              <h4 class="ability-card__label ability-card__label--secondary">HABILIDAD OCULTA</h4>
+              <h5 class="ability-card__title">Nerviosismo</h5>
+              <p class="ability-card__description">
+                Pone nervioso al rival, impidiéndole comer bayas.
+              </p>
+            </section>
+          </div>
+
+          <!-- Evolution -->
+          <section class="evolution-panel">
+            <h3 class="evolution-panel__title">
+              <span class="material-symbols-outlined">conversion_path</span>
+              DATOS DE EVOLUCIÓN
+            </h3>
+            <div class="evolution-chain">
+              <div class="evo-node">
+                <div class="evo-node__circle">
+                  <img
+                    class="evo-node__image"
+                    alt="Mew"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC112ruhg6aHrFNy4eC3yrnHHuPrhuJNqT-uyCXWX1YlLdJqFZ6-8OdlrZq1KM2WEHz-rqy2YREmO9tArFe6wN7rdlry9boiQL8dVuHVWlrsCe1vVeoWAWPaiYL-5_paLY3Eb7IVWel3YFpQtzX9qoBpFNWwcL4gnh45ttJMPHDRrcV5p8beGIzKKAeOXHjczYknQ3mw4RUIyoFkCxFc2Lp97qJwHdCILJ5IBnr3Nd4iW8CZsSfz1qQxlPF1Vv_KqlyCyoESChf3Eep"
+                  />
+                </div>
+                <p class="evo-node__name">Mew</p>
+                <span class="evo-node__tag">BASE MÍTICO</span>
+              </div>
+
+              <span class="material-symbols-outlined evolution-chain__arrow evolution-chain__arrow--desktop">double_arrow</span>
+              <span class="material-symbols-outlined evolution-chain__arrow evolution-chain__arrow--mobile">double_arrow</span>
+
+              <div class="evo-node evo-node--current">
+                <div class="evo-node__circle">
+                  <img
+                    class="evo-node__image"
+                    alt="Mewtwo"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3yXl65fDvajyX5SRu2OeCMOhLX9Fgm-B-G-wsZyddIQndHJQ5uDevnk_Ju3G0jvuTCgi_mvE5YEC9cJ6SsjtKCyx-tjORyLpWVbKp8mJvTRiAJ8YOeT14-2tXtoA1B9chY0ompOEz9K19KkOa4q8-XltKy4l6Cr-GNv5O9YwKp-iWQlAsc4nxwQI0WzNujyLl1wV2MiYU2SSegxoPpCgIgfRJkJsLxoIxpR6FrUUwZdaIB1SOM1SRpMOFm79pzsPWTt5HsvoGf2Z6"
+                  />
+                </div>
+                <p class="evo-node__name">Mewtwo</p>
+                <span class="evo-node__tag">CLON GENÉTICO</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer-bar">
+        <div class="footer-bar__info">
+          <span class="footer-bar__copyright">© 2024 Pokedex Lab. Datos vía PokeAPI.</span>
+          <span class="footer-bar__subtitle">Depto. de Investigación. Nivel de Acceso 5</span>
+        </div>
+        <div class="footer-bar__links">
+          <a class="footer-bar__link" href="#">Documentación</a>
+          <a class="footer-bar__link" href="#">Estado de la API</a>
+          <a class="footer-bar__link" href="#">Privacidad</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="bottom-nav__item bottom-nav__item--active" type="button">
+      <span class="material-symbols-outlined material-symbols-outlined--filled">capture</span>
+      <span class="bottom-nav__label">DEX</span>
+    </button>
+    <button class="bottom-nav__item" type="button">
+      <span class="material-symbols-outlined">history_edu</span>
+      <span class="bottom-nav__label">GENS</span>
+    </button>
+    <button class="bottom-nav__item" type="button">
+      <span class="material-symbols-outlined">bolt</span>
+      <span class="bottom-nav__label">MOVS</span>
+    </button>
+    <button class="bottom-nav__item" type="button">
+      <span class="material-symbols-outlined">settings</span>
+      <span class="bottom-nav__label">AJUSTES</span>
+    </button>
+  </nav>
+
+  <script>
+    const favBtn = document.getElementById("favorite-toggle");
+    let isFav = false;
+
+    favBtn.addEventListener("click", () => {
+      isFav = !isFav;
+      const icon = favBtn.querySelector(".material-symbols-outlined");
+      favBtn.classList.toggle("scanner-card__fab--favorited", isFav);
+      icon.classList.toggle("material-symbols-outlined--filled", isFav);
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const bars = document.querySelectorAll(".stat-row__fill");
+      bars.forEach((bar) => {
+        const width = bar.style.width;
+        bar.style.width = "0%";
+        setTimeout(() => {
+          bar.style.width = width;
+        }, 300);
+      });
+    });
+  </script>
+</body>
+</html>
